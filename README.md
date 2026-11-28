@@ -87,29 +87,68 @@ docker compose stop sensor-simulator sensor-simulator-demo
 
 ---
 
-### 🎯 Cách B: Chạy Tương Tác Qua Terminal (Khuyên dùng khi bảo vệ / demo trực quan)
-Chạy trực tiếp trong Terminal hiện tại để theo dõi log từng bản tin gửi qua MQTT:
+### 🎯 Cách B: Thực Hiện Demo Trực Quan Qua Docker Run (Khuyên dùng khi bảo vệ với Giảng viên)
+
+Bạn mở song song 2 cửa sổ trên màn hình:
+- **Cửa sổ 1**: Trình duyệt mở Grafana Dashboard tại <http://localhost:3000> (chọn góc trên là **Last 5 minutes** và **Auto-refresh: 5s**).
+- **Cửa sổ 2**: Terminal chạy lần lượt các kịch bản tương ứng với 3 tiêu chí nghiệm thu kỹ thuật (KT1, KT2, KT3):
 
 ```bash
-# Chế độ 1: Chạy định kỳ liên tục (mỗi 2 giây gửi 1 lần để xem dashboard nhảy nhanh):
+# -----------------------------------------------------------------------------------------
+# [KT1] THU THẬP & HIỂN THỊ DỮ LIỆU ĐÚNG NGUỒN (3 CẢM BIẾN PHÁT LIÊN TỤC 2S/LẦN)
+# -----------------------------------------------------------------------------------------
+# Container khởi động, phát dữ liệu chuỗi thời gian liên tục từ cả 3 cảm biến:
 docker compose run --rm sensor-simulator python3 main.py --interval 2
 
-# Chế độ 2: Kịch bản kích hoạt Cảnh báo ngưỡng & Bật/Tắt Bơm ảo có trễ:
+# 👉 MINH CHỨNG TRÊN GRAFANA:
+# 1. Bảng 'Sensor Status': Cả 3 mã cảm biến SEN-001, SEN-002, SEN-003 chuyển sang ONLINE màu xanh.
+# 2. 3 Ô Stat (Nhiệt độ, Độ ẩm KK, Độ ẩm đất): Nhảy số liên tục mỗi 2 giây.
+# 3. 3 Đồ thị đường (Trends): Vẽ sóng thời gian thực uốn lượn ổn định.
+# 4. Nhấn Ctrl + C trên terminal khi muốn dừng kịch bản KT1.
+
+# -----------------------------------------------------------------------------------------
+# [KT2] CẢNH BÁO VƯỢT NGƯỠNG, TƯỚI TỰ ĐỘNG HYSTERESIS & NHẬN DIỆN LỖI (KÈM LOG CHI TIẾT)
+# -----------------------------------------------------------------------------------------
+# Container kích hoạt kịch bản KT2, in log rõ từng gói tin MQTT và cho phép nhập số tùy ý:
 docker compose run --rm sensor-simulator-edge-demo
 
-# Chế độ 3: Kịch bản chuyển đổi trạng thái (1s/lần, tự động quay vòng 4 trạng thái):
-docker compose run --rm sensor-simulator python3 main.py --demo --interval 1
+# -----------------------------------------------------------------------------------------
+# [KT3] STORE-AND-FORWARD: MẤT MẠNG CLOUD, EDGE LƯU ĐỆM & TỰ ĐỒNG BỘ 0 MẤT MÁT
+# -----------------------------------------------------------------------------------------
+# Bước 1: Ngắt kết nối Cloud Server (Mô phỏng đứt cáp / Server sập):
+docker compose stop server
+
+# Bước 2: Bắn dữ liệu từ cảm biến vào Edge trong lúc Server đang sập:
+docker compose run --rm sensor-simulator python3 main.py --interval 1 --count 5
+
+# 👉 MINH CHỨNG 1: Kiểm tra bộ đệm SQLite tại Edge bằng lệnh:
+docker compose exec edge-gateway python3 main.py --status
+# Thầy sẽ thấy: "pending": 5 -> Dữ liệu lưu an toàn trong SQLite edge.db, không bị rơi rụng!
+
+# Bước 3: Bật lại Cloud Server (Khôi phục kết nối):
+docker compose start server
+
+# 👉 MINH CHỨNG 2: Chờ 5 giây rồi kiểm tra lại:
+docker compose exec edge-gateway python3 main.py --status
+# 1. Cột 'pending' tự động tụt sạch về 0.
+# 2. Trên Grafana panel 'Sync Status': Cột 'STORED' tăng thêm 5 bản ghi.
+# 3. 5 điểm đo trong lúc mất mạng xuất hiện đầy đủ trên đồ thị Grafana đúng mốc thời gian đã đo.
 ```
 
 ---
 
-### 💻 Cách C: Chạy Trực Tiếp Bằng Python Trên Máy Chủ (Dành cho Lập trình viên debug)
-```bash
-source .venv/bin/activate
+### 💻 Cách C: Menu Tự Động Hóa Dành Riêng Cho Buổi Thuyết Trình (`demo_for_teacher.py`)
 
-# Chạy cảm biến trên máy chủ:
-python3 sensor-simulator/main.py --interval 2
+Nếu không muốn nhớ từng câu lệnh Docker dài, bạn chỉ cần chạy file kịch bản tương tác menu:
+
+```bash
+python3 scripts/demo_for_teacher.py
 ```
+Menu sẽ hiển thị 3 lựa chọn tương ứng:
+- `1. [DEMO KT1] Thu thập 3 Cảm biến (Xem 3 sensor ONLINE & Trends nhảy số)`
+- `2. [DEMO KT2] Cảnh báo sốc nhiệt, Không khí khô, Tưới tự động & Nhận diện lỗi`
+- `3. [DEMO KT3] Store-and-Forward (Ngắt Server, PENDING tăng, phục hồi về 0)`
+*(Script tự động kích hoạt luồng phát nền liên tục, giữ cảm biến luôn ONLINE và biểu đồ chạy mượt mà).*
 
 ---
 
