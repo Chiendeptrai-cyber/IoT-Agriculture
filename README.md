@@ -109,7 +109,11 @@ docker compose run --rm sensor-simulator python3 main.py --interval 2
 # -----------------------------------------------------------------------------------------
 # [KT2] CẢNH BÁO VƯỢT NGƯỠNG, TƯỚI TỰ ĐỘNG HYSTERESIS & NHẬN DIỆN LỖI (KÈM LOG CHI TIẾT)
 # -----------------------------------------------------------------------------------------
-# Container kích hoạt kịch bản KT2, in log rõ từng gói tin MQTT và cho phép nhập số tùy ý:
+# Cách 1 (Khuyên dùng khi demo với Thầy - Tương tác trực tiếp & Mượt mà nhất):
+python3 scripts/demo_for_teacher.py
+# -> Chọn phím [2] trên menu để kích hoạt kịch bản KT2.
+
+# Cách 2 (Chạy qua Docker Container độc lập):
 docker compose run --rm sensor-simulator-edge-demo
 
 # -----------------------------------------------------------------------------------------
