@@ -1,4 +1,4 @@
-"""Diagnostic subscriber. Validated receipts are JSONL on stdout; logs on stderr."""
+"""Diagnostic subscriber. Validated receipts are indented JSON on stdout; logs on stderr."""
 
 import argparse
 from datetime import datetime, timezone
@@ -83,7 +83,7 @@ class MqttSubscriber:
         if self.on_event:
             self.on_event(receipt)
         else:
-            print(json.dumps(receipt, ensure_ascii=False, allow_nan=False), flush=True)
+            print(json.dumps(receipt, ensure_ascii=False, allow_nan=False, indent=2), flush=True)
 
     def start(self, timeout=10):
         self.client.connect_async(self.host, self.port, keepalive=15)
