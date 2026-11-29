@@ -95,7 +95,7 @@
             "type": "influxdb",
             "uid": "influxdb-flux"
           },
-          "query": "from(bucket: \"smart_agriculture\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"sensor_readings\")\n  |> filter(fn: (r) => r[\"sensor_id\"] == \"SEN-001\")\n  |> filter(fn: (r) => r[\"_field\"] == \"value\")\n  |> keep(columns: [\"_time\", \"_value\", \"sensor_id\"])\n  |> last()",
+          "query": "from(bucket: \"smart_agriculture\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"sensor_readings\")\n  |> filter(fn: (r) => r[\"sensor_id\"] == \"SEN-001\")\n  |> filter(fn: (r) => r[\"_field\"] == \"value\")\n  |> group(columns: [\"sensor_id\"])\n  |> sort(columns: [\"_time\"])\n  |> last()",
           "refId": "A"
         }
       ]
@@ -158,7 +158,7 @@
             "type": "influxdb",
             "uid": "influxdb-flux"
           },
-          "query": "from(bucket: \"smart_agriculture\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"sensor_readings\")\n  |> filter(fn: (r) => r[\"sensor_id\"] == \"SEN-002\")\n  |> filter(fn: (r) => r[\"_field\"] == \"value\")\n  |> keep(columns: [\"_time\", \"_value\", \"sensor_id\"])\n  |> last()",
+          "query": "from(bucket: \"smart_agriculture\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"sensor_readings\")\n  |> filter(fn: (r) => r[\"sensor_id\"] == \"SEN-002\")\n  |> filter(fn: (r) => r[\"_field\"] == \"value\")\n  |> group(columns: [\"sensor_id\"])\n  |> sort(columns: [\"_time\"])\n  |> last()",
           "refId": "A"
         }
       ]
@@ -225,7 +225,7 @@
             "type": "influxdb",
             "uid": "influxdb-flux"
           },
-          "query": "from(bucket: \"smart_agriculture\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"sensor_readings\")\n  |> filter(fn: (r) => r[\"sensor_id\"] == \"SEN-003\")\n  |> filter(fn: (r) => r[\"_field\"] == \"value\")\n  |> keep(columns: [\"_time\", \"_value\", \"sensor_id\"])\n  |> last()",
+          "query": "from(bucket: \"smart_agriculture\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"sensor_readings\")\n  |> filter(fn: (r) => r[\"sensor_id\"] == \"SEN-003\")\n  |> filter(fn: (r) => r[\"_field\"] == \"value\")\n  |> group(columns: [\"sensor_id\"])\n  |> sort(columns: [\"_time\"])\n  |> last()",
           "refId": "A"
         }
       ]
@@ -316,8 +316,8 @@
       ]
     },
     {
-      "id": 5,
-      "title": "Soil Moisture Trend (Biến động độ ẩm đất)",
+      "id": 10,
+      "title": "Air Humidity Trend (Biến động độ ẩm không khí)",
       "type": "timeseries",
       "datasource": {
         "type": "influxdb",
@@ -328,6 +328,85 @@
         "w": 12,
         "x": 12,
         "y": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "auto",
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 40
+              },
+              {
+                "color": "blue",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "min",
+            "max"
+          ],
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-flux"
+          },
+          "query": "from(bucket: \"smart_agriculture\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"sensor_readings\")\n  |> filter(fn: (r) => r[\"sensor_id\"] == \"SEN-002\")\n  |> filter(fn: (r) => r[\"_field\"] == \"value\")\n  |> keep(columns: [\"_time\", \"_value\", \"sensor_id\"])\n  |> group(columns: [\"sensor_id\"])\n  |> sort(columns: [\"_time\"])",
+          "refId": "A"
+        }
+      ],
+      "pluginVersion": "11.3.0"
+    },
+    {
+      "id": 5,
+      "title": "Soil Moisture Trend (Biến động độ ẩm đất)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-flux"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 15
       },
       "fieldConfig": {
         "defaults": {
@@ -398,7 +477,178 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 15
+        "y": 16
+      },
+      "id": 104,
+      "title": "LỊCH SỬ SỰ KIỆN & VẬN HÀNH (EVENT LOG & PUMP HISTORY)",
+      "type": "row"
+    },
+    {
+      "id": 11,
+      "title": "Event Log – Toàn bộ sự kiện cảm biến",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgresql"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Event ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 220
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trạng thái"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "STORED": {
+                        "text": "✅ STORED",
+                        "color": "green",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgresql"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  to_char(measurement_time AT TIME ZONE 'Asia/Ho_Chi_Minh', 'DD/MM/YYYY HH24:MI:SS') AS \"Thời gian (GMT+7)\",\n  event_id AS \"Event ID\",\n  sensor_id AS \"Mã cảm biến\",\n  CASE sensor_id\n    WHEN 'SEN-001' THEN 'Nhiệt độ'\n    WHEN 'SEN-002' THEN 'Độ ẩm KK'\n    WHEN 'SEN-003' THEN 'Độ ẩm đất'\n    ELSE sensor_id\n  END AS \"Loại cảm biến\",\n  ROUND(value::numeric, 2) AS \"Giá trị\",\n  unit AS \"Đơn vị\",\n  processing_status AS \"Trạng thái\"\nFROM ingested_events\nWHERE (sensor_id = '$sensor_filter' OR '$sensor_filter' = 'ALL' OR '$sensor_filter' = '')\nORDER BY measurement_time DESC\nLIMIT 200;",
+          "refId": "A"
+        }
+      ],
+      "pluginVersion": "11.3.0"
+    },
+    {
+      "id": 12,
+      "title": "Pump History – Lịch sử trạng thái máy bơm (theo độ ẩm đất SEN-003)",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgresql"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Độ ẩm đất (%)"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 25
+                    },
+                    {
+                      "color": "green",
+                      "value": 35
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgresql"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  to_char(ie.measurement_time AT TIME ZONE 'Asia/Ho_Chi_Minh', 'DD/MM/YYYY HH24:MI:SS') AS \"Thời gian (GMT+7)\",\n  ie.event_id AS \"Event ID kích hoạt\",\n  ROUND(ie.value::numeric, 2) AS \"Độ ẩm đất (%)\",\n  CASE\n    WHEN ie.value < 30 THEN '🟢 BẬT BƠM (tưới)'\n    WHEN ie.value >= 35 THEN '🔴 TẮT BƠM (đủ ẩm)'\n    ELSE '⚪ Duy trì trạng thái'\n  END AS \"Hành động máy bơm\",\n  CASE\n    WHEN ie.value < 30 THEN 'Độ ẩm đất thấp < 30%'\n    WHEN ie.value >= 35 THEN 'Độ ẩm đất đủ ≥ 35%'\n    ELSE 'Trong ngưỡng hysteresis'\n  END AS \"Lý do\"\nFROM ingested_events ie\nWHERE\n  ie.sensor_id = 'SEN-003'\n  AND ($__timeFilter(ie.measurement_time))\nORDER BY ie.measurement_time DESC\nLIMIT 100;",
+          "refId": "A"
+        }
+      ],
+      "pluginVersion": "11.3.0"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 23
       },
       "id": 102,
       "title": "TRẠNG THÁI HỆ THỐNG & VẬN HÀNH (SYSTEM OPERATIONS)",
@@ -416,7 +666,7 @@
         "h": 7,
         "w": 10,
         "x": 0,
-        "y": 16
+        "y": 24
       },
       "fieldConfig": {
         "defaults": {
@@ -506,7 +756,7 @@
         "h": 7,
         "w": 6,
         "x": 10,
-        "y": 16
+        "y": 24
       },
       "fieldConfig": {
         "defaults": {
@@ -574,7 +824,7 @@
     },
     {
       "id": 8,
-      "title": "Sync Status (Dữ liệu đã đồng bộ & Chờ xử lý)",
+      "title": "Sync Status (Trạng thái đồng bộ dữ liệu)",
       "type": "stat",
       "datasource": {
         "type": "postgres",
@@ -584,7 +834,7 @@
         "h": 7,
         "w": 8,
         "x": 16,
-        "y": 16
+        "y": 24
       },
       "fieldConfig": {
         "defaults": {
@@ -680,7 +930,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  (SELECT COUNT(*) FROM ingested_events WHERE processing_status = 'STORED') AS \"Đã đồng bộ (STORED)\",\n  (SELECT COUNT(*) FROM ingested_events WHERE processing_status = 'PENDING_INFLUX') AS \"Chờ Influx (PENDING)\",\n  (SELECT COUNT(*) FROM ingestion_rejections) AS \"Bị từ chối (REJECTED)\";",
+          "rawSql": "SELECT\n  (SELECT COUNT(*) FROM ingested_events WHERE processing_status = 'STORED') AS \"Đã sync vào InfluxDB (STORED)\",\n  (SELECT COUNT(*) FROM ingested_events) AS \"Tổng sự kiện nhận được\",\n  (SELECT COUNT(*) FROM ingestion_rejections) AS \"Bị từ chối (REJECTED)\";",
           "refId": "A"
         }
       ]
@@ -691,7 +941,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 23
+        "y": 35
       },
       "id": 103,
       "title": "LỊCH SỬ CẢNH BÁO MÔI TRƯỜNG (ALERT HISTORY)",
@@ -709,7 +959,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 36
       },
       "fieldConfig": {
         "defaults": {
@@ -778,13 +1028,13 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  event_id AS \"Event ID\",\n  to_char(measurement_time AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS') AS \"Thời gian (UTC)\",\n  sensor_id AS \"Mã cảm biến\",\n  CASE\n    WHEN sensor_id = 'SEN-001' THEN 'Nhiệt độ cao (> 35°C)'\n    WHEN sensor_id = 'SEN-002' THEN 'Độ ẩm thấp (< 40%)'\n    WHEN sensor_id = 'SEN-003' THEN 'Độ ẩm đất thấp (< 30%)'\n    ELSE 'Cảnh báo'\n  END AS \"Loại cảnh báo\",\n  CASE\n    WHEN sensor_id = 'SEN-001' THEN 'HIGH'\n    ELSE 'WARNING'\n  END AS \"Mức độ\",\n  ROUND(value::numeric, 1)::text || ' ' || unit AS \"Giá trị đo\"\nFROM ingested_events\nWHERE processing_status = 'STORED'\n  AND (\n    (sensor_id = 'SEN-001' AND value > 35.0)\n    OR (sensor_id = 'SEN-002' AND value < 40.0)\n    OR (sensor_id = 'SEN-003' AND value < 30.0)\n  )\nORDER BY measurement_time DESC\nLIMIT 50;",
+          "rawSql": "SELECT\n  event_id AS \"Event ID\",\n  to_char(measurement_time AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD HH24:MI:SS') AS \"Thời gian (GMT+7)\",\n  sensor_id AS \"Mã cảm biến\",\n  CASE\n    WHEN sensor_id = 'SEN-001' THEN 'Nhiệt độ cao (> 35°C)'\n    WHEN sensor_id = 'SEN-002' THEN 'Độ ẩm thấp (< 40%)'\n    WHEN sensor_id = 'SEN-003' THEN 'Độ ẩm đất thấp (< 30%)'\n    ELSE 'Cảnh báo'\n  END AS \"Loại cảnh báo\",\n  CASE\n    WHEN sensor_id = 'SEN-001' THEN 'HIGH'\n    ELSE 'WARNING'\n  END AS \"Mức độ\",\n  ROUND(value::numeric, 1)::text || ' ' || unit AS \"Giá trị đo\"\nFROM ingested_events\nWHERE processing_status = 'STORED'\n  AND (\n    (sensor_id = 'SEN-001' AND value > 35.0)\n    OR (sensor_id = 'SEN-002' AND value < 40.0)\n    OR (sensor_id = 'SEN-003' AND value < 30.0)\n  )\nORDER BY measurement_time DESC\nLIMIT 50;",
           "refId": "A"
         }
       ]
     }
   ],
-  "refresh": "5s",
+  "refresh": "10s",
   "schemaVersion": 39,
   "tags": [
     "agriculture",
@@ -792,7 +1042,46 @@
     "monitoring"
   ],
   "templating": {
-    "list": []
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": "Tất cả",
+          "value": "ALL"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "🔍 Lọc cảm biến",
+        "multi": false,
+        "name": "sensor_filter",
+        "options": [
+          {
+            "selected": true,
+            "text": "Tất cả",
+            "value": "ALL"
+          },
+          {
+            "selected": false,
+            "text": "SEN-001 (Nhiệt độ)",
+            "value": "SEN-001"
+          },
+          {
+            "selected": false,
+            "text": "SEN-002 (Độ ẩm KK)",
+            "value": "SEN-002"
+          },
+          {
+            "selected": false,
+            "text": "SEN-003 (Độ ẩm đất)",
+            "value": "SEN-003"
+          }
+        ],
+        "query": "ALL,SEN-001,SEN-002,SEN-003",
+        "queryValue": "",
+        "skipUrlSync": false,
+        "type": "custom"
+      }
+    ]
   },
   "time": {
     "from": "now-1h",
@@ -810,6 +1099,6 @@
   "timezone": "browser",
   "title": "Smart Agriculture Monitoring Dashboard",
   "uid": "smart-agriculture-overview",
-  "version": 4,
+  "version": 6,
   "weekStart": ""
 }
