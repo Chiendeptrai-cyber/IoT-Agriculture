@@ -1,0 +1,108 @@
+TRÍCH NHẬT KÝ TÍCH HỢP NGÀY 29/11/2026
+Các dòng dưới được giữ nguyên từ log Edge; thời gian log là UTC, dashboard hiển thị GMT+7.
+Snapshot SQLite ở cuối xác nhận bơm ON -> ON -> OFF, bước giữ không thêm thao tác.
+
+edge-gateway-1  | 2026-11-29T03:55:20.042225207Z 2026-11-29 03:55:20,041 INFO EDGE SQLite=/data/edge.db; starting Edge Gateway
+edge-gateway-1  | 2026-11-29T03:55:20.043148272Z 2026-11-29 03:55:20,042 INFO Edge Sync Manager started (target: http://server:8000/api/v1/telemetry/batch, interval: 5.0s)
+edge-gateway-1  | 2026-11-29T03:55:20.066613627Z 2026-11-29 03:55:20,066 INFO EDGE Received SEN-001: 40 C; Validation successful
+edge-gateway-1  | 2026-11-29T03:55:20.076249388Z 2026-11-29 03:55:20,075 INFO EDGE STORED event_id=EVT-B140A354FF29
+edge-gateway-1  | 2026-11-29T03:55:20.076288539Z 2026-11-29 03:55:20,076 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-B140A354FF29 classification=ANOMALY sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:55:20.076293835Z 2026-11-29 03:55:20,076 INFO EDGE SENSOR_HEALTH sensor_id=SEN-001 previous=OFFLINE state=ONLINE reason=new valid reading received
+edge-gateway-1  | 2026-11-29T03:55:20.076575100Z 2026-11-29 03:55:20,076 WARNING EDGE ALERT kind=HIGH_TEMPERATURE event_id=EVT-B140A354FF29
+edge-gateway-1  | 2026-11-29T03:55:20.077465963Z 2026-11-29 03:55:20,077 INFO EDGE MQTT SUBSCRIBED three topics qos=1; SQLite ready; Server not required
+edge-gateway-1  | 2026-11-29T03:55:20.365075690Z 2026-11-29 03:55:20,364 INFO SYNC SUCCESS: sent=12, acknowledged=12 (new=12, duplicates=0), remaining_pending=1
+edge-gateway-1  | 2026-11-29T03:55:20.411222868Z 2026-11-29 03:55:20,410 INFO EDGE Received SEN-002: 35 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:55:20.417034865Z 2026-11-29 03:55:20,416 INFO EDGE STORED event_id=EVT-7A7D3AD0BD11
+edge-gateway-1  | 2026-11-29T03:55:20.417270930Z 2026-11-29 03:55:20,416 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-7A7D3AD0BD11 classification=ANOMALY sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:55:20.417307849Z 2026-11-29 03:55:20,417 INFO EDGE SENSOR_HEALTH sensor_id=SEN-002 previous=OFFLINE state=ONLINE reason=new valid reading received
+edge-gateway-1  | 2026-11-29T03:55:20.417314805Z 2026-11-29 03:55:20,417 WARNING EDGE ALERT kind=LOW_HUMIDITY event_id=EVT-7A7D3AD0BD11
+edge-gateway-1  | 2026-11-29T03:55:20.471944223Z 2026-11-29 03:55:20,471 INFO SYNC SUCCESS: sent=2, acknowledged=2 (new=2, duplicates=0), remaining_pending=0
+edge-gateway-1  | 2026-11-29T03:55:20.763534856Z 2026-11-29 03:55:20,763 INFO EDGE Received SEN-003: 40 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:55:20.768113679Z 2026-11-29 03:55:20,767 INFO EDGE STORED event_id=EVT-429C0B05ECFF
+edge-gateway-1  | 2026-11-29T03:55:20.768141113Z 2026-11-29 03:55:20,767 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-429C0B05ECFF classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:55:20.768145374Z 2026-11-29 03:55:20,767 INFO EDGE SENSOR_HEALTH sensor_id=SEN-003 previous=OFFLINE state=ONLINE reason=new valid reading received
+edge-gateway-1  | 2026-11-29T03:55:25.499022487Z 2026-11-29 03:55:25,498 INFO SYNC SUCCESS: sent=1, acknowledged=1 (new=1, duplicates=0), remaining_pending=0
+edge-gateway-1  | 2026-11-29T03:55:50.151823541Z 2026-11-29 03:55:50,151 WARNING EDGE SENSOR_HEALTH sensor_id=SEN-001 previous=ONLINE state=STALE reason=no new valid reading for 30.1s
+edge-gateway-1  | 2026-11-29T03:55:51.187594650Z 2026-11-29 03:55:51,187 WARNING EDGE SENSOR_HEALTH sensor_id=SEN-002 previous=ONLINE state=STALE reason=no new valid reading for 30.7s
+edge-gateway-1  | 2026-11-29T03:55:51.187636135Z 2026-11-29 03:55:51,187 WARNING EDGE SENSOR_HEALTH sensor_id=SEN-003 previous=ONLINE state=STALE reason=no new valid reading for 30.4s
+edge-gateway-1  | 2026-11-29T03:56:20.276149117Z 2026-11-29 03:56:20,275 ERROR EDGE SENSOR_HEALTH sensor_id=SEN-001 previous=STALE state=OFFLINE reason=no new valid reading for 60.2s
+edge-gateway-1  | 2026-11-29T03:56:21.280292500Z 2026-11-29 03:56:21,280 ERROR EDGE SENSOR_HEALTH sensor_id=SEN-002 previous=STALE state=OFFLINE reason=no new valid reading for 60.9s
+edge-gateway-1  | 2026-11-29T03:56:21.280319278Z 2026-11-29 03:56:21,280 ERROR EDGE SENSOR_HEALTH sensor_id=SEN-003 previous=STALE state=OFFLINE reason=no new valid reading for 60.5s
+edge-gateway-1  | 2026-11-29T03:56:21.489326759Z 2026-11-29 03:56:21,488 INFO EDGE Received SEN-001: 29 C; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:21.495324733Z 2026-11-29 03:56:21,494 INFO EDGE STORED event_id=EVT-0BA280EB7D7B
+edge-gateway-1  | 2026-11-29T03:56:21.495357627Z 2026-11-29 03:56:21,495 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-0BA280EB7D7B classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:21.495361543Z 2026-11-29 03:56:21,495 INFO EDGE SENSOR_HEALTH sensor_id=SEN-001 previous=OFFLINE state=ONLINE reason=new valid reading received
+edge-gateway-1  | 2026-11-29T03:56:22.008877977Z 2026-11-29 03:56:22,007 INFO EDGE Received SEN-002: 70 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:22.016482185Z 2026-11-29 03:56:22,016 INFO EDGE STORED event_id=EVT-C91BCFA16E6A
+edge-gateway-1  | 2026-11-29T03:56:22.016561337Z 2026-11-29 03:56:22,016 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-C91BCFA16E6A classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:22.016567246Z 2026-11-29 03:56:22,016 INFO EDGE SENSOR_HEALTH sensor_id=SEN-002 previous=OFFLINE state=ONLINE reason=new valid reading received
+edge-gateway-1  | 2026-11-29T03:56:22.326239151Z 2026-11-29 03:56:22,326 INFO EDGE Received SEN-003: 20 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:22.349444655Z 2026-11-29 03:56:22,349 INFO EDGE STORED event_id=EVT-B9D463E19ED4
+edge-gateway-1  | 2026-11-29T03:56:22.349469368Z 2026-11-29 03:56:22,349 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-B9D463E19ED4 classification=ANOMALY sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:22.349472511Z 2026-11-29 03:56:22,349 INFO EDGE SENSOR_HEALTH sensor_id=SEN-003 previous=OFFLINE state=ONLINE reason=new valid reading received
+edge-gateway-1  | 2026-11-29T03:56:22.349477182Z 2026-11-29 03:56:22,349 INFO EDGE VIRTUAL_PUMP state=ON event_id=EVT-B9D463E19ED4
+edge-gateway-1  | 2026-11-29T03:56:25.624582375Z 2026-11-29 03:56:25,624 INFO SYNC SUCCESS: sent=3, acknowledged=3 (new=3, duplicates=0), remaining_pending=0
+edge-gateway-1  | 2026-11-29T03:56:35.977297132Z 2026-11-29 03:56:35,977 INFO EDGE Received SEN-001: 29 C; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:35.983082657Z 2026-11-29 03:56:35,982 INFO EDGE STORED event_id=EVT-D0A61484DA7C
+edge-gateway-1  | 2026-11-29T03:56:35.983109171Z 2026-11-29 03:56:35,982 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-D0A61484DA7C classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:36.257536237Z 2026-11-29 03:56:36,255 INFO EDGE Received SEN-002: 70 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:36.285245536Z 2026-11-29 03:56:36,284 INFO EDGE STORED event_id=EVT-104F6F0BF7DA
+edge-gateway-1  | 2026-11-29T03:56:36.285330287Z 2026-11-29 03:56:36,284 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-104F6F0BF7DA classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:36.657283830Z 2026-11-29 03:56:36,656 INFO EDGE Received SEN-003: 32 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:36.683804802Z 2026-11-29 03:56:36,683 INFO EDGE STORED event_id=EVT-915F428751A0
+edge-gateway-1  | 2026-11-29T03:56:36.683845763Z 2026-11-29 03:56:36,683 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-915F428751A0 classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:40.681030136Z 2026-11-29 03:56:40,680 INFO SYNC SUCCESS: sent=3, acknowledged=3 (new=3, duplicates=0), remaining_pending=0
+edge-gateway-1  | 2026-11-29T03:56:49.997842574Z 2026-11-29 03:56:49,997 INFO EDGE Received SEN-001: 29 C; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:50.001432074Z 2026-11-29 03:56:50,001 INFO EDGE STORED event_id=EVT-4744E3CF6B90
+edge-gateway-1  | 2026-11-29T03:56:50.001461721Z 2026-11-29 03:56:50,001 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-4744E3CF6B90 classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:50.289288333Z 2026-11-29 03:56:50,288 INFO EDGE Received SEN-002: 70 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:50.316164084Z 2026-11-29 03:56:50,315 INFO EDGE STORED event_id=EVT-E9A264446069
+edge-gateway-1  | 2026-11-29T03:56:50.316200721Z 2026-11-29 03:56:50,315 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-E9A264446069 classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:50.522257653Z 2026-11-29 03:56:50,522 INFO EDGE Received SEN-003: 40 %; Validation successful
+edge-gateway-1  | 2026-11-29T03:56:50.526073070Z 2026-11-29 03:56:50,525 INFO EDGE STORED event_id=EVT-649EBB37C34E
+edge-gateway-1  | 2026-11-29T03:56:50.526112736Z 2026-11-29 03:56:50,525 INFO EDGE DURABLE Record persisted to SQLite event_id=EVT-649EBB37C34E classification=NORMAL sync_status=PENDING control_applied=True
+edge-gateway-1  | 2026-11-29T03:56:50.526116272Z 2026-11-29 03:56:50,525 INFO EDGE VIRTUAL_PUMP state=OFF event_id=EVT-649EBB37C34E
+edge-gateway-1  | 2026-11-29T03:56:50.743183899Z 2026-11-29 03:56:50,742 INFO SYNC SUCCESS: sent=3, acknowledged=3 (new=3, duplicates=0), remaining_pending=0
+
+SNAPSHOT SQLITE TẠI BA BƯỚC
+[
+  {
+    "step": "PumpOn",
+    "pump": {
+      "device_id": "pump",
+      "state": "ON",
+      "last_event_id": "EVT-B9D463E19ED4",
+      "updated_at": "2026-11-29T03:56:22.326148+00:00"
+    },
+    "device_actions": 3,
+    "total": 75,
+    "pending": 3,
+    "synced": 72
+  },
+  {
+    "step": "PumpHold",
+    "pump": {
+      "device_id": "pump",
+      "state": "ON",
+      "last_event_id": "EVT-B9D463E19ED4",
+      "updated_at": "2026-11-29T03:56:22.326148+00:00"
+    },
+    "device_actions": 3,
+    "total": 78,
+    "pending": 3,
+    "synced": 75
+  },
+  {
+    "step": "PumpOff",
+    "pump": {
+      "device_id": "pump",
+      "state": "OFF",
+      "last_event_id": "EVT-649EBB37C34E",
+      "updated_at": "2026-11-29T03:56:50.522124+00:00"
+    },
+    "device_actions": 4,
+    "total": 81,
+    "pending": 0,
+    "synced": 81
+  }
+]
